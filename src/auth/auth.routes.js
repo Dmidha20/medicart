@@ -31,6 +31,31 @@ const { login, register } = require("./auth.controller");
 
 router.post("/register", register);
 
-router.get("/login", login);
+/**
+ * @swagger
+ * /api/auth/login:
+ *   post:
+ *     summary: Login user
+ *     tags: [Auth]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               email:
+ *                 type: string
+ *                 example: dhriti@test.com
+ *               password:
+ *                 type: string
+ *                 example: "123456"
+ *     responses:
+ *       200:
+ *         description: Login successful
+ *       400:
+ *         description: Invalid credentials or user not found
+ */
+router.post("/login", login);
 
 module.exports = router;
